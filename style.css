@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CleanCity - Waste Management App</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-trash-alt"></i>
+                CleanCity
+            </div>
+            <nav class="desktop-nav">
+                <ul>
+                    <li><a href="#" onclick="showPage('home')">Home</a></li>
+                    <li><a href="#" onclick="showPage('login')">Login</a></li>
+                    <li><a href="#" onclick="showPage('report')">Report</a></li>
+                    <li><a href="#" onclick="showPage('withdraw')">Withdraw</a></li>
+                    <li><a href="#" onclick="showPage('customer-care')">Support</a></li>
+                    <li><a href="#" onclick="showPage('info')">Info</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Home Page -->
+        <div id="home" class="page active">
+            <div class="hero">
+                <h1>Keep Your City Clean & Earn Rewards</h1>
+                <p>Report waste in your area, help keep your surroundings clean, and earn coins that can be converted to cash rewards.</p>
+                <a href="#" class="btn" onclick="showPage('report')">Report Waste Now</a>
+            </div>
+            
+            <div class="features">
+                <div class="feature-card">
+                    <i class="fas fa-camera"></i>
+                    <h3>Click & Report</h3>
+                    <p>Take photos of waste in your area and report to municipal department</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-coins"></i>
+                    <h3>Earn Coins</h3>
+                    <p>Get rewarded with coins for each verified report</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <h3>Withdraw Earnings</h3>
+                    <p>Convert your coins to cash when you reach 100 coins</p>
+                </div>
+            </div>
+            
+            <div class="coins-display">
+                <h2>Your Current Coins</h2>
+                <div class="coins-value">75</div>
+                <p>Earn 25 more coins to withdraw</p>
+            </div>
+        </div>
+        
+        <!-- Login Page -->
+        <div id="login" class="page">
+            <a href="#" class="back-button" onclick="showPage('home')"><i class="fas fa-arrow-left"></i> Back to Home</a>
+            <h2>Login to Your Account</h2>
+            <p>Sign in with your Gmail account to access CleanCity services</p>
+            
+            <div class="login-form">
+                <div class="form-group">
+                    <label for="email">Gmail Address</label>
+                    <input type="email" id="email" placeholder="Enter your Gmail address">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">CleanCity Password</label>
+                    <input type="password" id="password" placeholder="Create or enter a CleanCity password">
+                </div>
+                
+                <button class="btn btn-block" onclick="loginWithGmail()">Login</button>
+                
+                <div style="margin-top: 20px; text-align: center;">
+                    <p>Or sign in with</p>
+                    <button class="btn btn-google" onclick="googleSSO()">
+                        <i class="fab fa-google"></i> Sign in with Google
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Report Waste Page -->
+        <div id="report" class="page">
+            <a href="#" class="back-button" onclick="showPage('home')"><i class="fas fa-arrow-left"></i> Back to Home</a>
+            <h2>Report Waste in Your Area</h2>
+            <p>Help keep your surroundings clean by reporting waste accumulation</p>
+            
+            <div class="permission-request">
+                <p>This feature requires camera and location access</p>
+                <button class="btn" onclick="requestPermissions()">Grant Permissions</button>
+            </div>
+            
+            <div class="camera-container">
+                <div id="camera-preview">
+                    <p>Camera preview will appear here</p>
+                </div>
+                
+                <div class="camera-controls">
+                    <button class="btn" onclick="activateCamera()"><i class="fas fa-camera"></i> Start Camera</button>
+                    <button class="btn" onclick="capturePhoto()"><i class="fas fa-camera-retro"></i> Capture</button>
+                </div>
+                
+                <div id="captured-photo-container" style="display: none;">
+                    <h3>Captured Photo with Location</h3>
+                    <div class="image-container">
+                        <img id="captured-photo" class="captured-image" alt="Captured photo">
+                        <div class="location-tag" id="location-tag">Location: Loading...</div>
+                    </div>
+                    <div id="detection-status" class="detection-status"></div>
+                    <button class="btn" onclick="retakePhoto()"><i class="fas fa-sync-alt"></i> Retake</button>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="location">Location Coordinates</label>
+                <input type="text" id="location" readonly placeholder="Your location will be captured automatically">
+            </div>
+            
+            <h3>Select Waste Type</h3>
+            <div class="garbage-types">
+                <div class="garbage-type wet" onclick="selectWasteType('wet')">
+                    <h4>Wet Waste</h4>
+                    <p>Earn 15 coins</p>
+                </div>
+                <div class="garbage-type dry" onclick="selectWasteType('dry')">
+                    <h4>Dry Waste</h4>
+                    <p>Earn 20 coins</p>
+                </div>
+                <div class="garbage-type drainage" onclick="selectWasteType('drainage')">
+                    <h4>Drainage Blockage</h4>
+                    <p>Earn 40 coins</p>
+                </div>
+                <div class="garbage-type garden" onclick="selectWasteType('garden')">
+                    <h4>Garden Cleaning</h4>
+                    <p>Earn 70 coins</p>
+                </div>
+            </div>
+            
+            <button class="btn btn-block" style="margin-top: 20px;" onclick="submitReport()">Submit Report</button>
+        </div>
+        
+        <!-- Withdrawal Page -->
+        <div id="withdraw" class="page">
+            <a href="#" class="back-button" onclick="showPage('home')"><i class="fas fa-arrow-left"></i> Back to Home</a>
+            <h2>Withdraw Your Earnings</h2>
+            
+            <div class="coins-display">
+                <h3>Your Current Coins</h3>
+                <div class="coins-value">75</div>
+                <p>100 coins = ₹20</p>
+            </div>
+            
+            <div class="withdrawal-section">
+                <h3>Withdrawal Options</h3>
+                <p>You need at least 100 coins to withdraw</p>
+                
+                <div class="form-group">
+                    <label for="withdraw-method">Select Withdrawal Method</label>
+                    <select id="withdraw-method" class="form-control">
+                        <option value="">Select method</option>
+                        <option value="upi">UPI</option>
+                        <option value="bank">Bank Transfer</option>
+                        <option value="wallet">Mobile Wallet</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="account-details">Account Details</label>
+                    <input type="text" id="account-details" placeholder="Enter your account details">
+                </div>
+                
+                <button class="btn btn-block" onclick="requestWithdrawal()">Request Withdrawal</button>
+            </div>
+        </div>
+        
+        <!-- Customer Care Page -->
+        <div id="customer-care" class="page">
+            <a href="#" class="back-button" onclick="showPage('home')"><i class="fas fa-arrow-left"></i> Back to Home</a>
+            <h2>Customer Care</h2>
+            <p>Contact us for any queries or support</p>
+            
+            <div class="customer-care">
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" placeholder="Enter your name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="contact-email">Email Address</label>
+                    <input type="email" id="contact-email" placeholder="Enter your email">
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Your Message</label>
+                    <textarea id="message" rows="5" placeholder="Enter your query or issue" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px;"></textarea>
+                </div>
+                
+                <button class="btn btn-block" onclick="submitQuery()">Submit Query</button>
+                
+                <div style="margin-top: 30px;">
+                    <h3>Contact Information</h3>
+                    <p><i class="fas fa-phone"></i> Toll-Free: 1800-123-4567</p>
+                    <p><i class="fas fa-envelope"></i> Email: support@cleancity.com</p>
+                    <p><i class="fas fa-clock"></i> Working Hours: 9 AM - 6 PM (Mon-Sat)</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Information Page -->
+        <div id="info" class="page">
+            <a href="#" class="back-button" onclick="showPage('home')"><i class="fas fa-arrow-left"></i> Back to Home</a>
+            <h2>About CleanCity App</h2>
+            
+            <div class="info-section">
+                <h3>How It Works</h3>
+                <p>1. Sign up using your Gmail account</p>
+                <p>2. Report waste in your area by taking photos</p>
+                <p>3. Municipal department receives your report</p>
+                <p>4. Earn coins for verified reports</p>
+                <p>5. Withdraw cash when you accumulate enough coins</p>
+            </div>
+            
+            <div class="info-section">
+                <h3>Coin System</h3>
+                <p>Wet Waste: 15 coins</p>
+                <p>Dry Waste: 20 coins</p>
+                <p>Drainage Blockage: 40 coins</p>
+                <p>Garden Cleaning: 70 coins</p>
+                <p>100 coins = ₹20</p>
+            </div>
+            
+            <div class="info-section">
+                <h3>Benefits</h3>
+                <p>Helps keep your surroundings clean</p>
+                <p>Direct connection to municipal department</p>
+                <p>Earn rewards for your contributions</p>
+                <p>Completely free to use</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <nav class="mobile-nav">
+        <a href="#" class="nav-item" onclick="showPage('login')">
+            <i class="fas fa-user"></i>
+            <span>Login</span>
+        </a>
+        <a href="#" class="nav-item active" onclick="showPage('home')">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+        <a href="#" class="nav-item" onclick="showPage('report')">
+            <i class="fas fa-camera"></i>
+            <span>Report</span>
+        </a>
+        <a href="#" class="nav-item" onclick="showPage('withdraw')">
+            <i class="fas fa-money-bill-wave"></i>
+            <span>Withdraw</span>
+        </a>
+        <a href="#" class="nav-item" onclick="showPage('customer-care')">
+            <i class="fas fa-headset"></i>
+            <span>Support</span>
+        </a>
+        <a href="#" class="nav-item" onclick="showPage('info')">
+            <i class="fas fa-info-circle"></i>
+            <span>Info</span>
+        </a>
+    </nav>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 CleanCity App. Developed in partnership with Municipal Corporation.</p>
+            <p>Helping to create cleaner cities and sustainable environments.</p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
